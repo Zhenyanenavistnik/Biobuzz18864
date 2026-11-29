@@ -3,12 +3,16 @@ package org.firstinspires.ftc.teamcode.Service;
 import org.firstinspires.ftc.teamcode.Modules.Module;
 import org.firstinspires.ftc.teamcode.Modules.ModulesFactory;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 public class Service {
     private ModulesFactory factory;
 
     public void factoryInit(){
         factory = new ModulesFactory();
         factory.init();
+        RobotInfo.resetRobotInfo();
     }
 
     public void modulesInit(){
@@ -34,4 +38,15 @@ public class Service {
             module.deviceSetUpdate();
         }
     }
+
+
 }
+/*
+так ту ду лист емае
+
+1) написать пулл для потоков под экшн
+2) написать экшны
+3) написать телеоп
+4) проверить, что у меня есть все дял телеопа
+5)добавить пид на пушку
+ */

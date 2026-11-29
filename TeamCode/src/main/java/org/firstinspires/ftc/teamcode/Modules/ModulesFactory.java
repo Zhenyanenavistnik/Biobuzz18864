@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 
 public class ModulesFactory {
-    private ArrayList<Module> modules = new ArrayList<>();
+    private final ArrayList<Module> modules = new ArrayList<>();
     public ArrayList<Module> getModules() {
         return modules;
     }

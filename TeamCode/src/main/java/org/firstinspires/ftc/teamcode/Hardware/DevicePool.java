@@ -30,6 +30,10 @@ public class DevicePool {
 
     public DcMototPlus gunMotorPB;
 
+    public DcMototPlus transferMotor;
+
+    public DcMototPlus catcherMotor;
+
     public DcMototPlus RF;
     public DcMototPlus RB;
     public DcMototPlus LF;
@@ -38,11 +42,9 @@ public class DevicePool {
     public ServoMotor servoMotor;
 
     public Servo gunServo;
+    public Servo transferServo;
 
     public PinPointPlus odo;
-
-
-
 
 
     public void init(HardwareMap map){
@@ -54,7 +56,13 @@ public class DevicePool {
 
         gunMotorPB = createDcMotorPlus("gunMotorPB");
 
+        transferMotor = createDcMotorPlus("transferMotor");
+
+        catcherMotor = createDcMotorPlus("catcherMotor");
+
         gunServo = createServo("gunServo");
+
+        transferServo = createServo("transferServo");
 
         odo = createOdo("PinPoint");
 
@@ -65,6 +73,8 @@ public class DevicePool {
         LB = createDcMotorPlus("LB");
 
          */
+
+        transferServo.scaleRange(0,1);
 
         gunServo.scaleRange(0,1);
 
@@ -96,6 +106,8 @@ public class DevicePool {
          */
 
         gunServo.setPosition(0.5);
+
+        transferServo.setPosition(0.5);
     }
 
     private DcMototPlus createDcMotorPlus(String name){

@@ -6,6 +6,7 @@ import static org.firstinspires.ftc.teamcode.Utils.Utils.samePos;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.teamcode.Hardware.DevicePool;
+import org.firstinspires.ftc.teamcode.Hardware.Devices.DcMototPlus;
 import org.firstinspires.ftc.teamcode.Hardware.Devices.ServoMotor;
 import org.firstinspires.ftc.teamcode.Modules.Module;
 import org.firstinspires.ftc.teamcode.Service.RobotInfo;
@@ -22,6 +23,8 @@ public class GunModule implements Module {
 
     Servo gunServo;
 
+    DcMototPlus gunMotor;
+
 
     private Vector2d lastPos;
     private Pose curPos;
@@ -36,6 +39,8 @@ public class GunModule implements Module {
     private double v1;
     private double v2;
 
+    private volatile double pow;
+
     private double angle;
     private double servoAngle;
 
@@ -43,6 +48,7 @@ public class GunModule implements Module {
 
     @Override
     public void init() {
+        RobotInfo.getInstance().gunModule = this;
         curPos = RobotInfo.getInstance().robotPos;
         goalPos = RobotInfo.getInstance().goalPose;
         turn = RobotInfo.getInstance().gunAngle;
@@ -99,7 +105,47 @@ public class GunModule implements Module {
     public void deviceSetUpdate(){
         servoMotor.update();
         gunServo.setPosition(servoAngle);
+        gunMotor.setPower(pow);
+    }
+    public void gunOn(){
+        pow = v2;
+    }
+    public void gunOff(){
+        pow = 0;
     }
 
 
 }
+/*
+ок, мне че надо?
+
+нужно чтобы по изменению состояния или по вызову метода у меня
+1) включался маховик
+2)когда маховик на нужных оборотах открывалась заслонка в трансфере
+3)кд пару сек
+4)трансфер подает шарики
+5)считывается сколько шариков выстрелило и заканчивает стрелять
+
+при этом пушка постоянно настраивается на ворота
+
+как?
+
+ну логично сделать это одной последовательностью действий, но трансфер и пушка это 2 модуля, как их связать?
+через машину состояний калл какой то, ибо много состояний на все эти операции, как бы на каждый пункт по
+состоянию еще и обратную связь постоянно давать, надо как то нормальные запросы между классами сделать
+ну можно кнч через ивенты но я не хочу
+
+пу пу пу
+
+по сути я могу сделать статичную ссылку на все модули и закидывать ее в роботИнфо на инициализации,
+а все подобные последовательности действий вынести в отдельное место и вызывать их и в автономе и в телеопе
+
+по идее кайф, но можно и без статика, а то это колхоз какой то, наверное можно просто при создании все модули
+передавать куда нибудь
+
+по идее тогда эти последовательности действий будет удобно обернуть в родранеровские экшены
+
+кайф)
+
+подумал. Думаю немного колхоз, но хотя бы как то
+ */
