@@ -39,10 +39,12 @@ public class GunModule implements Module {
     private double v1;
     private double v2;
 
-    private volatile double pow;
+    public   double pow = 0;
 
-    private double angle;
-    private double servoAngle;
+    public double angle;
+    public double servoAngle = 0;
+
+    public double serv;
 
     private boolean upd;
 
@@ -57,12 +59,16 @@ public class GunModule implements Module {
 
         servoMotor =  DevicePool.getInstance().servoMotor;
         gunServo = DevicePool.getInstance().gunServo;
+        gunMotor = DevicePool.getInstance().gunMotorP;
 
     }
 
     @Override
     public void update() {
-        if(!Utils.samePos(lastPos,curPos.vector)){
+        RobotInfo info = RobotInfo.getInstance();
+        curPos = info.robotPos;
+        goalPos = info.goalPose;
+
             upd = true;
             lastPos = new Vector2d(curPos.vector);
 
@@ -83,29 +89,29 @@ public class GunModule implements Module {
 
             angle = 0.5 * Math.acos((l2 - h)/(l2 + h));
 
-        }else {
-            upd = false;
-        }
+
     }
     @Override
     public void lateUpdate(){
-        if(upd){
+
             v2 = v1/(2*Math.PI* gunConfig.radFlyWheal);// об/с
 
-            servoAngle = Utils.cut(gunConfig.angelMin,gunConfig.angelMax,angle);
-            servoAngle = (servoAngle- gunConfig.angelMin)/ (gunConfig.angelMax- gunConfig.angelMin);
+        double a = Utils.cut(gunConfig.angelMin,gunConfig.angelMax,angle);
+
+            servoAngle = (a- gunConfig.angelMin)/ (gunConfig.angelMax- gunConfig.angelMin);
 
             double error = turn - curPos.h;
             gunTurn = Math.atan2((Math.sin(error)),Math.cos(error));
 
             servoMotor.setPos(gunTurn);
-        }
+            serv = servoMotor.getPos();
+
     }
     @Override
     public void deviceSetUpdate(){
         servoMotor.update();
         gunServo.setPosition(servoAngle);
-        gunMotor.setPower(pow);
+         gunMotor.setPower(pow);
     }
     public void gunOn(){
         pow = v2;

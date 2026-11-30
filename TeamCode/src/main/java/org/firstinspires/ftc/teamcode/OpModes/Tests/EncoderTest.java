@@ -20,6 +20,7 @@ public class EncoderTest extends BaseOpMode {
 
     @Override
     protected void loopRun() {
-        telemetry.addData("tick",dcMotorEx.getCurrent());
+        telemetry.addData("tick",dcMotorEx.getPosition());
+        telemetry.update();
     }
 }

@@ -14,8 +14,8 @@ public class StartConfig {
         public double motorMax = 3000;
         public double zDist = 1.725;//m
         public double radFlyWheal = 0.085;//m
-        public double angelMin = 45;
-        public double angelMax = 67;
+        public double angelMin = Math.toRadians(45);
+        public double angelMax = Math.toRadians(67);
     }
     public static GunConfig gunConfig = new GunConfig();
 }

@@ -20,11 +20,12 @@ public class ServoTuner extends BaseOpMode {
     @Override
     protected void loopRun() {
         if(gamepad1.aWasPressed()){
-            servo.setPosition(servo.getPosition()+0.05);
+            servo.setPosition(servo.getPosition()+0.005);
         }
         if(gamepad1.bWasPressed()){
-            servo.setPosition(servo.getPosition()-0.05);
+            servo.setPosition(servo.getPosition()-0.005);
         }
         telemetry.addData("pid",servo.getPosition());
+        telemetry.update();
     }
 }

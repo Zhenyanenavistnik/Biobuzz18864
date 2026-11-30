@@ -28,8 +28,6 @@ public class DevicePool {
 
     public DcMototPlus gunMotorP;
 
-    public DcMototPlus gunMotorPB;
-
     public DcMototPlus transferMotor;
 
     public DcMototPlus catcherMotor;
@@ -54,8 +52,6 @@ public class DevicePool {
 
         gunMotorP = createDcMotorPlus("gunMotorP");
 
-        gunMotorPB = createDcMotorPlus("gunMotorPB");
-
         transferMotor = createDcMotorPlus("transferMotor");
 
         catcherMotor = createDcMotorPlus("catcherMotor");
@@ -76,13 +72,13 @@ public class DevicePool {
 
         transferServo.scaleRange(0,1);
 
-        gunServo.scaleRange(0,1);
+        gunServo.scaleRange(0.014,0.759);
 
         gunMotorP.setDir(-1);
 
         servoMotor.setDir(-1);
 
-        gunServo.setDirection(Servo.Direction.FORWARD);
+        gunServo.setDirection(Servo.Direction.REVERSE);
 
         gunMotorP.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         /*
@@ -94,7 +90,6 @@ public class DevicePool {
          */
 
         gunMotorP.reset();
-        gunMotorPB.reset();
 
         servoMotor.reset();
         /*

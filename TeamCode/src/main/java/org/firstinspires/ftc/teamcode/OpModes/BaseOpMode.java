@@ -10,14 +10,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public abstract class BaseOpMode extends LinearOpMode {
-
-    protected final ExecutorService sequencePool = Executors.newCachedThreadPool(r -> {
-        Thread t = new Thread(r, "Sequence");
-        t.setDaemon(true);
-        return t;
-    });
-
-    protected RobotCommand robotCommand;
     protected Service service;
     private void initOpMode() {
         DevicePool.getInstance().init(hardwareMap);
@@ -29,14 +21,11 @@ public abstract class BaseOpMode extends LinearOpMode {
     protected abstract void  loopRun();
 
     private void robotInit(){
-        robotCommand = new RobotCommand();
         service = new Service();
         service.factoryInit();
         service.modulesInit();
     }
-    private void robotLastRun(){
-        sequencePool.shutdownNow();
-    }
+
 
 
     @Override
@@ -52,6 +41,5 @@ public abstract class BaseOpMode extends LinearOpMode {
             service.update();
         }
         lastRun();
-        robotLastRun();
     }
 }

@@ -6,7 +6,7 @@ import org.firstinspires.ftc.teamcode.Hardware.DevicePool;
 import org.firstinspires.ftc.teamcode.Hardware.Devices.DcMototPlus;
 import org.firstinspires.ftc.teamcode.OpModes.BaseOpMode;
 
-@TeleOp(name = "GunTest", group = "Tests")
+@TeleOp(name = "fgdgd", group = "Tests")
 public class TestGun extends BaseOpMode {
 
     DcMototPlus gunMotor;
@@ -15,7 +15,6 @@ public class TestGun extends BaseOpMode {
     @Override
     protected void initRun() {
         gunMotor = DevicePool.getInstance().gunMotorP;
-        gunMotorB = DevicePool.getInstance().gunMotorPB;
     }
 
     @Override

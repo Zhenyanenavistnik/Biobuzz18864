@@ -12,9 +12,9 @@ public class TransferModule implements Module {
     DcMototPlus catherMotor;
     Servo transferServo;
 
-    private volatile double powT;
-    private volatile double powC;
-    private volatile double servoPos;
+    private double powT;
+    private double powC;
+    private double servoPos;
 
     @Override
     public void init() {

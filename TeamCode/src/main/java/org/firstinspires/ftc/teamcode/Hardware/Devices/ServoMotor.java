@@ -49,7 +49,7 @@ public class ServoMotor {
     }
 
     public void setPos(double degrees){
-        targetPos = Math.toRadians(degrees);
+        targetPos = degrees;
     }
 
     public void update(){

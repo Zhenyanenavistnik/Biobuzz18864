@@ -25,15 +25,16 @@ public class ServoMotorTest extends BaseOpMode {
         telemetry.addData("pos",servoMotor.getPos());
         telemetry.addData("targetPos",Math.toDegrees(servoMotor.targetPos));
         telemetry.addData("power",servoMotor.poweeeer);
+        telemetry.addData("turn",turn);
         telemetry.update();
 
         if(gamepad1.aWasPressed()){
             turn +=15;
-            servoMotor.setPos(turn);
+            servoMotor.setPos(Math.toRadians(turn));
         }
         if(gamepad1.bWasPressed()){
             turn -=15;
-            servoMotor.setPos(turn);
+            servoMotor.setPos(Math.toRadians(turn));
         }
     }
 }
