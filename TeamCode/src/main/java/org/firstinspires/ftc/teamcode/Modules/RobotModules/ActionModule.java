@@ -12,24 +12,18 @@ import java.util.List;
 
 public class ActionModule implements Module {
 
-    public List<ActionPlus> runningActions;
 
-    public void init() {
-        runningActions = RobotInfo.getInstance().runningActions;
-    }
 
     @Override
     public void update() {
-        List<ActionPlus> newActions = new ArrayList<>();
+        List<ActionPlus> actions = RobotInfo.getInstance().runningActions;
         TelemetryPacket packet = new TelemetryPacket();
 
-        for(ActionPlus action : runningActions){
-            if(action.run(packet)){
-                newActions.add(action);
-            }else{
+        for (ActionPlus action : new ArrayList<>(actions)) {
+            if (!action.run(packet)) {
+                actions.remove(action);
                 action.isFirst = true;
             }
         }
-        runningActions = newActions;
     }
 }

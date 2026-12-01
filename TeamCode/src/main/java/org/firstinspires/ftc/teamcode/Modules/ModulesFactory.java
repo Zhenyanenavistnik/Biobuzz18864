@@ -1,7 +1,9 @@
 package org.firstinspires.ftc.teamcode.Modules;
 
+import org.firstinspires.ftc.teamcode.Modules.RobotModules.ActionModule;
 import org.firstinspires.ftc.teamcode.Modules.RobotModules.GunModule;
 import org.firstinspires.ftc.teamcode.Modules.RobotModules.Localizer;
+import org.firstinspires.ftc.teamcode.Modules.RobotModules.TransferModule;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -18,7 +20,7 @@ public class ModulesFactory {
 
     public Module[] create(){
         return new Module[]{
-                new GunModule(),new Localizer()
+                new Localizer(),new GunModule(),new TransferModule(),new ActionModule()
         };
     }
 }

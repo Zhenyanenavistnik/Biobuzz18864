@@ -18,10 +18,10 @@ public class PinPointPlus {
     }
 
     public void init(){
-        pinpointDriver.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
+        pinpointDriver.setEncoderResolution(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_SWINGARM_POD);
         pinpointDriver.setEncoderDirections(GoBildaPinpointDriver.EncoderDirection.FORWARD,
                 GoBildaPinpointDriver.EncoderDirection.REVERSED);
-        pinpointDriver.setOffsets(0,0, DistanceUnit.METER);
+        pinpointDriver.setOffsets(0.055745,0.123, DistanceUnit.METER);
         pinpointDriver.setPosition(new Pose2D(DistanceUnit.METER, RobotInfo.getInstance().startPose.vector.x, RobotInfo.getInstance().startPose.vector.y,
                 AngleUnit.RADIANS,RobotInfo.getInstance().startPose.h));
         pinpointDriver.recalibrateIMU();

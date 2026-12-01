@@ -103,7 +103,7 @@ public class GunModule implements Module {
             double error = turn - curPos.h;
             gunTurn = Math.atan2((Math.sin(error)),Math.cos(error));
 
-            servoMotor.setPos(gunTurn);
+            servoMotor.setPos(-gunTurn);
             serv = servoMotor.getPos();
 
     }

@@ -62,6 +62,7 @@ public class DevicePool {
 
         odo = createOdo("PinPoint");
 
+
         /*
         RF = createDcMotorPlus("RF");
         RB = createDcMotorPlus("RB");
@@ -78,7 +79,7 @@ public class DevicePool {
 
         servoMotor.setDir(-1);
 
-        gunServo.setDirection(Servo.Direction.REVERSE);
+        gunServo.setDirection(Servo.Direction.FORWARD);
 
         gunMotorP.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         /*

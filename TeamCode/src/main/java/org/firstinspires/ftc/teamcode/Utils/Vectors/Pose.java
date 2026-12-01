@@ -35,6 +35,6 @@ public class Pose {
         vector.multiply(b);
     }
     public static Pose fromRR(Pose2D pose2D){
-        return new Pose(pose2D.getHeading(AngleUnit.RADIANS),pose2D.getX(DistanceUnit.CM),pose2D.getY(DistanceUnit.CM));
+        return new Pose(pose2D.getHeading(AngleUnit.RADIANS),pose2D.getX(DistanceUnit.METER),pose2D.getY(DistanceUnit.METER));
     }
 }
