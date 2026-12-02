@@ -11,6 +11,8 @@ public class StartConfig {
         public double servoCenter = -0.1875;
         public double cof = 2.5;
 
+        public PidStatus gunPid = new PidStatus(0.0022,0.00005,0,0.0002,0,0.35,0);
+
         public double motorMax = 3000;
         public double zDist = 1.725;//m
         public double radFlyWheal = 0.085;//m

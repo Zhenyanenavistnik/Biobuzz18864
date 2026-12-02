@@ -75,7 +75,7 @@ public class DevicePool {
 
         gunServo.scaleRange(0.014,0.759);
 
-        gunMotorP.setDir(-1);
+        gunMotorP.setDir(1);
 
         servoMotor.setDir(-1);
 

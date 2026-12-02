@@ -32,7 +32,7 @@ public class ServoMotor {
 
         pid = new Pid(status);
 
-        pow = 1-center;
+        pow = 1+center;
     }
     public void setDir(int dir) {
         this.dir = dir;

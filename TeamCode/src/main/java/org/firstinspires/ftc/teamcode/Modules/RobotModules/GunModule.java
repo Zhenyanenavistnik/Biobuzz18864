@@ -10,6 +10,7 @@ import org.firstinspires.ftc.teamcode.Hardware.Devices.DcMototPlus;
 import org.firstinspires.ftc.teamcode.Hardware.Devices.ServoMotor;
 import org.firstinspires.ftc.teamcode.Modules.Module;
 import org.firstinspires.ftc.teamcode.Service.RobotInfo;
+import org.firstinspires.ftc.teamcode.Utils.PID.Pid;
 import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.Utils.Vectors.Pose;
 import org.firstinspires.ftc.teamcode.Utils.Vectors.Vector2d;
@@ -46,7 +47,7 @@ public class GunModule implements Module {
 
     public double serv;
 
-    private boolean upd;
+    private Pid pid;
 
     @Override
     public void init() {
@@ -69,7 +70,6 @@ public class GunModule implements Module {
         curPos = info.robotPos;
         goalPos = info.goalPose;
 
-            upd = true;
             lastPos = new Vector2d(curPos.vector);
 
             turn = Math.atan2(goalPos.y-curPos.vector.y,goalPos.x-curPos.vector.x);
@@ -120,8 +120,11 @@ public class GunModule implements Module {
         pow = 0;
     }
 
+    private void gunPid(){
 
+    }
 }
+
 /*
 ок, мне че надо?
 
