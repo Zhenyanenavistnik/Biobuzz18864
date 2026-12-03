@@ -3,6 +3,7 @@ package org.firstinspires.ftc.teamcode.Modules.RobotModules;
 import org.firstinspires.ftc.teamcode.Hardware.DevicePool;
 import org.firstinspires.ftc.teamcode.Hardware.Devices.DcMototPlus;
 import org.firstinspires.ftc.teamcode.Modules.Module;
+import org.firstinspires.ftc.teamcode.Service.RobotInfo;
 import org.firstinspires.ftc.teamcode.Utils.Vectors.Pose;
 
 public class DriveTrainModule implements Module {
@@ -24,7 +25,8 @@ public class DriveTrainModule implements Module {
 
     @Override
     public void update() {
-
+        target = RobotInfo.getInstance().vel;
+        motorSet(target);
     }
 
     private void motorSet(double forward,double horizontal,double turn){
@@ -51,6 +53,10 @@ public class DriveTrainModule implements Module {
         LF.setPower(LFpower);
         LB.setPower(LBpower);
 
+    }
+
+    private void motorSet(Pose pose){
+        motorSet(pose.vector.x,pose.vector.y, pose.h);
     }
 
     private void stopAll(){

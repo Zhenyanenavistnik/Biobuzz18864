@@ -7,6 +7,7 @@ import org.firstinspires.ftc.teamcode.Hardware.Devices.DcMototPlus;
 import org.firstinspires.ftc.teamcode.OpModes.BaseOpMode;
 import org.firstinspires.ftc.teamcode.Service.Comands.ShotAction;
 import org.firstinspires.ftc.teamcode.Service.RobotInfo;
+import org.firstinspires.ftc.teamcode.Utils.Vectors.Pose;
 
 import java.util.concurrent.Future;
 @TeleOp(name = "TeleopTest", group = "Tests")
@@ -20,9 +21,22 @@ public class TestTeleop extends BaseOpMode {
 
     @Override
     protected void loopRun() {
-        if(gamepad1.aWasPressed()){
+        if(gamepad1.xWasPressed()){
             RobotInfo.getInstance().runningActions.add(shotAction);
         }
+
+        RobotInfo.getInstance().vel = new Pose(gamepad1.right_stick_y,gamepad1.left_stick_x,gamepad1.left_stick_y);
+
+        if(gamepad1.aWasPressed()){
+            RobotInfo.getInstance().transferModule.transferOn();
+        }
+        if(gamepad1.bWasPressed()){
+            RobotInfo.getInstance().transferModule.transferOff();
+        }
+        telemetry.addData("gmH",RobotInfo.getInstance().vel.h);
+        telemetry.addData("gmX",RobotInfo.getInstance().vel.vector.x);
+        telemetry.addData("gmY",RobotInfo.getInstance().vel.vector.y);
+
         telemetry.addData("x",RobotInfo.getInstance().robotPos.vector.x);
         telemetry.addData("x",RobotInfo.getInstance().robotPos.vector.y);
         telemetry.addData("x",RobotInfo.getInstance().robotPos.h);

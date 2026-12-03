@@ -26,6 +26,8 @@ public class GunModule implements Module {
 
     DcMototPlus gunMotor;
 
+    Pid pid;
+
 
     private Vector2d lastPos;
     private Pose curPos;
@@ -40,14 +42,23 @@ public class GunModule implements Module {
     private double v1;
     private double v2;
 
-    public   double pow = 0;
+    public  double pow = 0;
 
     public double angle;
     public double servoAngle = 0;
 
     public double serv;
 
-    private Pid pid;
+    public   double power = 0;
+
+    private long lastNanos;
+    private double lastPoses;
+
+    double tick = 28;
+
+    private final double[] posHist = new double[5];
+    private final long[] timeHist = new long[5];
+    private int histIdx = 0;
 
     @Override
     public void init() {
@@ -62,6 +73,13 @@ public class GunModule implements Module {
         gunServo = DevicePool.getInstance().gunServo;
         gunMotor = DevicePool.getInstance().gunMotorP;
 
+        pid = new Pid(gunConfig.gunPid);
+        gunMotor =DevicePool.getInstance().gunMotorP;
+
+        for (int i = 0; i < 5; i++) {
+            posHist[i] = gunMotor.getPosition();
+            timeHist[i] = System.nanoTime();
+        }
     }
 
     @Override
@@ -106,6 +124,35 @@ public class GunModule implements Module {
             servoMotor.setPos(-gunTurn);
             serv = servoMotor.getPos();
 
+        long now = System.nanoTime();
+        double dTime = (now - lastNanos) / 1_000_000_000.0;
+        lastNanos = now;
+
+        double pos = gunMotor.getPosition();
+        double deltaTicks = pos - lastPoses;
+        lastPoses = pos;
+
+        //double vel = (deltaTicks / tick) / dTime * 60.0;
+
+        double oldPos = posHist[histIdx];
+        long oldTime = timeHist[histIdx];
+
+        posHist[histIdx] = pos;
+        timeHist[histIdx] = now;
+        histIdx = (histIdx + 1) % 5;
+
+        double vel = 0;
+        double dTimeWindow = (now - oldTime) / 1_000_000_000.0;
+        if (dTimeWindow > 1e-6) {
+            vel = ((pos - oldPos) / tick) / dTimeWindow * 60.0;
+        }
+
+        pid.setTarget(v2);
+        pid.setPos(vel);
+        pid.update();
+
+        power = -pid.getU();
+
     }
     @Override
     public void deviceSetUpdate(){
@@ -114,7 +161,7 @@ public class GunModule implements Module {
          gunMotor.setPower(pow);
     }
     public void gunOn(){
-        pow = v2;
+        pow = power;
     }
     public void gunOff(){
         pow = 0;

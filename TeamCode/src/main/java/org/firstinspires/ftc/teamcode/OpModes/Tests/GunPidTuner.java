@@ -28,7 +28,6 @@ public class GunPidTuner extends BaseOpMode {
     private final double[] posHist = new double[5];
     private final long[] timeHist = new long[5];
     private int histIdx = 0;
-    private boolean histFilled = false;
 
     @Override
     protected void initRun() {
@@ -67,7 +66,6 @@ public class GunPidTuner extends BaseOpMode {
         posHist[histIdx] = pos;
         timeHist[histIdx] = now;
         histIdx = (histIdx + 1) % 5;
-        if (histIdx == 0) histFilled = true;
 
         double vel = 0;
         double dTimeWindow = (now - oldTime) / 1_000_000_000.0;
