@@ -14,7 +14,7 @@ public class ServoTuner extends BaseOpMode {
 
     @Override
     protected void initRun() {
-        servo = DevicePool.getInstance().gunServo;
+        servo = DevicePool.getInstance().transferServo;
     }
 
     @Override

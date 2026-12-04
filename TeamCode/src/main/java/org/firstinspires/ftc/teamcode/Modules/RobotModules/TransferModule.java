@@ -26,6 +26,7 @@ public class TransferModule implements Module {
 
     @Override
     public void update() {
+        transferServo.setPosition(servoPos);
         transferMotor.setPower(powT);
         catherMotor.setPower(powC);
     }

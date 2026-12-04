@@ -63,15 +63,15 @@ public class DevicePool {
         odo = createOdo("PinPoint");
 
 
-        /*
+
         RF = createDcMotorPlus("RF");
         RB = createDcMotorPlus("RB");
         LF = createDcMotorPlus("LF");
         LB = createDcMotorPlus("LB");
 
-         */
 
-        transferServo.scaleRange(0,1);
+
+        transferServo.scaleRange(0.39,0.9);
 
         gunServo.scaleRange(0.014,0.759);
 
@@ -79,31 +79,33 @@ public class DevicePool {
 
         servoMotor.setDir(-1);
 
+        transferMotor.setDir(-1);
+
         gunServo.setDirection(Servo.Direction.FORWARD);
 
         gunMotorP.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
-        /*
+
         RF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         RB.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         LB.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         LF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-         */
+
 
         gunMotorP.reset();
 
         servoMotor.reset();
-        /*
+
         RB.reset();
         RF.reset();
         LB.reset();
         LF.reset();
 
-         */
+
 
         gunServo.setPosition(0.5);
 
-        transferServo.setPosition(0.5);
+        transferServo.setPosition(0);
     }
 
     private DcMototPlus createDcMotorPlus(String name){

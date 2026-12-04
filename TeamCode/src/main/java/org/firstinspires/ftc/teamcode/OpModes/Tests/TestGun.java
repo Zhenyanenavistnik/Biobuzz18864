@@ -21,11 +21,11 @@ public class TestGun extends BaseOpMode {
     protected void loopRun() {
         if(gamepad1.aWasPressed()){
             gunMotor.setPower(1);
-            gunMotorB.setPower(1);
+
         }
         if(gamepad1.bWasPressed()){
             gunMotor.setPower(0);
-            gunMotorB.setPower(0);
+
         }
     }
 }
