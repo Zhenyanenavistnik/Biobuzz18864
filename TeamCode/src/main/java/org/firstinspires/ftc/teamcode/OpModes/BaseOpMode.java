@@ -18,6 +18,8 @@ public abstract class BaseOpMode extends LinearOpMode {
     protected void modulesReplace(){}
     protected void initRun(){}
     protected void lastRun(){}
+
+    protected void firstRun(){}
     protected abstract void  loopRun();
 
     private void robotInit(){
@@ -36,6 +38,7 @@ public abstract class BaseOpMode extends LinearOpMode {
         modulesReplace();
         initRun();
         waitForStart();
+        firstRun();
         while (opModeIsActive()) {
             loopRun();
             service.update();

@@ -12,4 +12,10 @@ public class Utils {
     public static double cut(double min,double max,double value){
         return Math.max(Math.min(max,value),min);
     }
+
+    public static double normalizeAngle(double a) {
+        while (a > Math.PI)  a -= 2 * Math.PI;
+        while (a < -Math.PI) a += 2 * Math.PI;
+        return a;
+    }
 }

@@ -44,9 +44,13 @@ public class DevicePool {
 
     public PinPointPlus odo;
 
+    public Servo shpatel;
+
 
     public void init(HardwareMap map){
         hardwareMap = map;
+
+        shpatel = createServo("shpatel");
 
         servoMotor = createServoMotor("servoMotor","ServoEncoder", gunConfig.servoPid, gunConfig.servoCenter);
 
@@ -75,6 +79,8 @@ public class DevicePool {
 
         gunServo.scaleRange(0.014,0.759);
 
+        shpatel.scaleRange(0.1094,0.755);
+
         gunMotorP.setDir(1);
 
         servoMotor.setDir(-1);
@@ -83,7 +89,9 @@ public class DevicePool {
 
         gunServo.setDirection(Servo.Direction.FORWARD);
 
-        gunMotorP.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        catcherMotor.setDir(-1);
+
+        //gunMotorP.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
         RF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         RB.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
@@ -106,6 +114,8 @@ public class DevicePool {
         gunServo.setPosition(0.5);
 
         transferServo.setPosition(0);
+
+        shpatel.setPosition(1);
     }
 
     private DcMototPlus createDcMotorPlus(String name){
