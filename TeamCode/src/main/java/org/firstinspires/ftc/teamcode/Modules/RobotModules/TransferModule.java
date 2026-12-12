@@ -16,17 +16,23 @@ public class TransferModule implements Module {
     private double powC;
     private double servoPos;
 
+    private double shpatelPos;
+
+    Servo shpatel;
+
     @Override
     public void init() {
         RobotInfo.getInstance().transferModule = this;
         transferMotor = DevicePool.getInstance().transferMotor;
         transferServo = DevicePool.getInstance().transferServo;
         catherMotor = DevicePool.getInstance().catcherMotor;
+        shpatel = DevicePool.getInstance().shpatel;
     }
 
     @Override
     public void update() {
         transferServo.setPosition(servoPos);
+        shpatel.setPosition(shpatelPos);
         transferMotor.setPower(powT);
         catherMotor.setPower(powC);
     }
@@ -39,5 +45,9 @@ public class TransferModule implements Module {
 
     public void catcherOn(){powC = 1;}
     public void catcherOff(){powC = 0;}
+
+    public void shpatelOpen(){shpatelPos = 0;}
+
+    public void shpatelClose(){shpatelPos = 1;}
 
 }

@@ -22,9 +22,9 @@ public class StartConfig {
     public static GunConfig gunConfig = new GunConfig();
 
     public static class DriveTrainConfig {
-        public double hKp = -0.4;
+        public double radPerSek = 1;
 
-        public double hSlip = 0;
+        public double turnKp = 0.5;
     }
     public static DriveTrainConfig driveTrainConfig = new DriveTrainConfig();
 }

@@ -6,6 +6,7 @@ import org.firstinspires.ftc.teamcode.Hardware.DevicePool;
 import org.firstinspires.ftc.teamcode.Hardware.Devices.DcMototPlus;
 import org.firstinspires.ftc.teamcode.Modules.Module;
 import org.firstinspires.ftc.teamcode.Service.RobotInfo;
+import org.firstinspires.ftc.teamcode.Utils.Utils;
 import org.firstinspires.ftc.teamcode.Utils.Vectors.Pose;
 
 public class DriveTrainModule implements Module {
@@ -15,20 +16,11 @@ public class DriveTrainModule implements Module {
     DcMototPlus LF;
     DcMototPlus LB;
 
-    private double lastLF = 0, lastRF = 0, lastLB = 0, lastRB = 0;
-
-    private final double MAX_DELTA = 0.02;
-
-    private double targetAngle = 0;
-    private double curAngle;
-
-    private double error;
-
-    private double kp = 0;
+    private double targetAngleRad = 0;      // накопленный целевой угол
+    private long lastTime = 0;
+    private final double TURN_SPEED = Math.PI;
 
     public Pose target;
-
-    private boolean wasTurning = false;
 
     @Override
     public void init() {
@@ -36,68 +28,60 @@ public class DriveTrainModule implements Module {
         RB = DevicePool.getInstance().RB;
         LF = DevicePool.getInstance().LF;
         LB = DevicePool.getInstance().LB;
+
+        lastTime = System.nanoTime();
     }
 
     @Override
     public void update() {
-        curAngle = RobotInfo.getInstance().robotPos.h;
-        target = RobotInfo.getInstance().vel;
 
+        target = RobotInfo.getInstance().vel;
         motorSet(target);
     }
 
     private void motorSet(double forward,double horizontal,double turn){
 
-        double deadZone = 0.1;
+        long now = System.nanoTime();
+        double dt = (now - lastTime) / 1e9;
+        lastTime = now;
+        if (dt > 0.1) dt = 0.1;
+
+        double deadZone = 0.2;
         if (Math.abs(forward) < deadZone) forward = 0;
         if (Math.abs(horizontal) < deadZone) horizontal = 0;
         if (Math.abs(turn) < deadZone) turn = 0;
-        double curAngle = RobotInfo.getInstance().robotPos.h;
 
-        double turnVel = turn;
+        RobotInfo.getInstance().targetPos.h += turn * driveTrainConfig.radPerSek * dt;
 
-        if (Math.abs(turnVel) > driveTrainConfig.hSlip) {
-            targetAngle = curAngle;
-            wasTurning = true;
-        } else {
-            if (wasTurning) {
-                targetAngle = curAngle;
-                wasTurning = false;
-            }
-            double error = targetAngle - curAngle;
-            while (error > Math.PI) error -= 2 * Math.PI;
-            while (error < -Math.PI) error += 2 * Math.PI;
-            double correction = Math.max(-0.3, Math.min(0.3, error * driveTrainConfig.hKp));
-            turn += correction;
+        RobotInfo.getInstance().targetPos.h = Utils.normalizeAngle(RobotInfo.getInstance().targetPos.h);
+
+        double errorH = Utils.normalizeAngle(
+                RobotInfo.getInstance().targetPos.h - RobotInfo.getInstance().robotPos.h);
+
+        if(forward == 0 && horizontal == 0 && errorH < 0.05) {
+            stopAll();
+            return;
         }
 
-        double del = Math.max(Math.abs(forward) + Math.abs(horizontal) + Math.abs(turn), 1);
 
-        double LFpower = (forward + horizontal + turn)/del;
-        double RFpower = (forward - horizontal - turn)/del;
-        double LBpower = (forward - horizontal + turn)/del;
-        double RBpower = (forward + horizontal - turn)/del;
+        double newTurn = errorH * driveTrainConfig.turnKp;
 
-        RFpower = slewLimit(RFpower,lastRF);
-        RBpower = slewLimit(RBpower,lastRB);
-        LFpower = slewLimit(LFpower,lastLF);
-        LBpower = slewLimit(LBpower,lastLB);
+        double del = Math.max(Math.abs(forward) + Math.abs(horizontal) + Math.abs(newTurn), 1);
+
+        double LFpower = (forward + horizontal + newTurn)/del;
+        double RFpower = (forward - horizontal - newTurn)/del;
+        double LBpower = (forward - horizontal + newTurn)/del;
+        double RBpower = (forward + horizontal - newTurn)/del;
 
         RF.setPower(RFpower);
         RB.setPower(RBpower);
         LF.setPower(LFpower);
         LB.setPower(LBpower);
 
-        lastRF = RFpower;
-        lastLB = LBpower;
-        lastLF = LFpower;
-        lastRB = RBpower;
-
-
     }
 
     private void motorSet(Pose pose){
-        motorSet(pose.vector.x,pose.vector.y, pose.h);
+        motorSet(pose.vector.y,pose.vector.x, pose.h);
     }
 
     private void stopAll(){
@@ -105,14 +89,5 @@ public class DriveTrainModule implements Module {
         RB.setPower(0);
         LF.setPower(0);
         LB.setPower(0);
-        lastLF = lastRF = lastLB = lastRB = 0;
-    }
-
-    private double slewLimit(double target, double current) {
-        double delta = target - current;
-        if (Math.abs(delta) > MAX_DELTA) {
-            return current + Math.signum(delta) * MAX_DELTA;
-        }
-        return target;
     }
 }

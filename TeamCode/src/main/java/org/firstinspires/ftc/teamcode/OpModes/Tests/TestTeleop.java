@@ -18,21 +18,35 @@ public class TestTeleop extends BaseOpMode {
     protected void initRun() {
 
     }
+    @Override
+    protected void firstRun(){
+
+    }
 
     @Override
     protected void loopRun() {
-        /*
         if(gamepad1.xWasPressed()){
             RobotInfo.getInstance().runningActions.add(shotAction);
         }
 
-        RobotInfo.getInstance().vel = new Pose(gamepad1.right_stick_x,-gamepad1.left_stick_y,gamepad1.left_stick_x);
+
+        RobotInfo.getInstance().vel = new Pose(gamepad1.right_stick_y,gamepad1.left_stick_y,gamepad1.left_stick_x);
 
         if(gamepad1.aWasPressed()){
             RobotInfo.getInstance().transferModule.transferOn();
+            RobotInfo.getInstance().transferModule.catcherOn();
         }
+
+        if(gamepad1.left_trigger_pressed){
+            RobotInfo.getInstance().transferModule.shpatelClose();
+        }
+        if(gamepad1.right_trigger_pressed){
+            RobotInfo.getInstance().transferModule.shpatelOpen();
+        }
+
         if(gamepad1.bWasPressed()){
             RobotInfo.getInstance().transferModule.transferOff();
+            RobotInfo.getInstance().transferModule.catcherOff();
         }
         telemetry.addData("gmH",RobotInfo.getInstance().vel.h);
         telemetry.addData("gmX",RobotInfo.getInstance().vel.vector.x);
@@ -43,13 +57,10 @@ public class TestTeleop extends BaseOpMode {
         telemetry.addData("x",RobotInfo.getInstance().robotPos.h);
         telemetry.addData("angle",RobotInfo.getInstance().gunModule.servoAngle);
         telemetry.addData("pow",RobotInfo.getInstance().gunModule.pow);
+        telemetry.addData("power",RobotInfo.getInstance().gunModule.power);
         telemetry.addData("serv",RobotInfo.getInstance().gunModule.serv);
         telemetry.addData("servoAngle",RobotInfo.getInstance().gunModule.angle);
         telemetry.update();
-
-         */
-
-        RobotInfo.getInstance().vel = new Pose(gamepad1.right_stick_x,-gamepad1.left_stick_y,gamepad1.left_stick_x);
 
     }
 }

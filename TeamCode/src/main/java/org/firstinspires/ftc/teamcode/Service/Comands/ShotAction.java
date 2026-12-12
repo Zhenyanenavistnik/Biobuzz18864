@@ -13,7 +13,7 @@ public class ShotAction extends ActionPlus {
         if(timer.seconds()>=1){
             RobotInfo.getInstance().transferModule.servoOpen();
         }
-        if(timer.seconds()>=2){
+        if(timer.seconds()>=3.5){
             RobotInfo.getInstance().transferModule.transferOn();
         }
         if(timer.seconds()>=6){

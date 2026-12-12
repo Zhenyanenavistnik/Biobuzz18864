@@ -44,21 +44,25 @@ public class DevicePool {
 
     public PinPointPlus odo;
 
+    public Servo shpatel;
+
 
     public void init(HardwareMap map){
         hardwareMap = map;
 
-        //servoMotor = createServoMotor("servoMotor","ServoEncoder", gunConfig.servoPid, gunConfig.servoCenter);
+        shpatel = createServo("shpatel");
 
-        //gunMotorP = createDcMotorPlus("gunMotorP");
+        servoMotor = createServoMotor("servoMotor","ServoEncoder", gunConfig.servoPid, gunConfig.servoCenter);
 
-        //transferMotor = createDcMotorPlus("transferMotor");
+        gunMotorP = createDcMotorPlus("gunMotorP");
 
-        //catcherMotor = createDcMotorPlus("catcherMotor");
+        transferMotor = createDcMotorPlus("transferMotor");
 
-        //gunServo = createServo("gunServo");
+        catcherMotor = createDcMotorPlus("catcherMotor");
 
-        //transferServo = createServo("transferServo");
+        gunServo = createServo("gunServo");
+
+        transferServo = createServo("transferServo");
 
         odo = createOdo("PinPoint");
 
@@ -69,15 +73,13 @@ public class DevicePool {
         LF = createDcMotorPlus("LF");
         LB = createDcMotorPlus("LB");
 
-        RB.setKof(1.08);//115 1.07
-        RF.setKof(1);//124 1
-        LB.setKof(1.23);//101 1.23
-        LF.setKof(1.05);//118 1.
 
-/*
+
         transferServo.scaleRange(0.39,0.9);
 
         gunServo.scaleRange(0.014,0.759);
+
+        shpatel.scaleRange(0.1094,0.755);
 
         gunMotorP.setDir(1);
 
@@ -87,31 +89,33 @@ public class DevicePool {
 
         gunServo.setDirection(Servo.Direction.FORWARD);
 
-        gunMotorP.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+        catcherMotor.setDir(-1);
 
+        //gunMotorP.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
- gunMotorP.reset();
-
-        servoMotor.reset();
-
-        gunServo.setPosition(0.5);
-
-        transferServo.setPosition(0);
- */
         RF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         RB.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         LB.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         LF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
-        LF.setDir(-1);
-        RF.setDir(-1);
 
 
-        RB.reset();//115 1.07
-        RF.reset();//124 1
-        LB.reset();//101 1.23
-        LF.reset();//118 1.05
+        gunMotorP.reset();
 
+        servoMotor.reset();
+
+        RB.reset();
+        RF.reset();
+        LB.reset();
+        LF.reset();
+
+
+
+        gunServo.setPosition(0.5);
+
+        transferServo.setPosition(0);
+
+        shpatel.setPosition(1);
     }
 
     private DcMototPlus createDcMotorPlus(String name){

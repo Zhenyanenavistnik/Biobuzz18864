@@ -147,7 +147,7 @@ public class GunModule implements Module {
             vel = ((pos - oldPos) / tick) / dTimeWindow * 60.0;
         }
 
-        pid.setTarget(v2);
+        pid.setTarget(3500);
         pid.setPos(vel);
         pid.update();
 
