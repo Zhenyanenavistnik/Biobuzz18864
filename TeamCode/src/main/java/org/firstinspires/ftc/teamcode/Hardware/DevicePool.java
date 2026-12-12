@@ -48,17 +48,17 @@ public class DevicePool {
     public void init(HardwareMap map){
         hardwareMap = map;
 
-        servoMotor = createServoMotor("servoMotor","ServoEncoder", gunConfig.servoPid, gunConfig.servoCenter);
+        //servoMotor = createServoMotor("servoMotor","ServoEncoder", gunConfig.servoPid, gunConfig.servoCenter);
 
-        gunMotorP = createDcMotorPlus("gunMotorP");
+        //gunMotorP = createDcMotorPlus("gunMotorP");
 
-        transferMotor = createDcMotorPlus("transferMotor");
+        //transferMotor = createDcMotorPlus("transferMotor");
 
-        catcherMotor = createDcMotorPlus("catcherMotor");
+        //catcherMotor = createDcMotorPlus("catcherMotor");
 
-        gunServo = createServo("gunServo");
+        //gunServo = createServo("gunServo");
 
-        transferServo = createServo("transferServo");
+        //transferServo = createServo("transferServo");
 
         odo = createOdo("PinPoint");
 
@@ -69,8 +69,12 @@ public class DevicePool {
         LF = createDcMotorPlus("LF");
         LB = createDcMotorPlus("LB");
 
+        RB.setKof(1.08);//115 1.07
+        RF.setKof(1);//124 1
+        LB.setKof(1.23);//101 1.23
+        LF.setKof(1.05);//118 1.
 
-
+/*
         transferServo.scaleRange(0.39,0.9);
 
         gunServo.scaleRange(0.014,0.759);
@@ -83,29 +87,31 @@ public class DevicePool {
 
         gunServo.setDirection(Servo.Direction.FORWARD);
 
-        gunMotorP.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        gunMotorP.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
+
+ gunMotorP.reset();
+
+        servoMotor.reset();
+
+        gunServo.setPosition(0.5);
+
+        transferServo.setPosition(0);
+ */
         RF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         RB.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         LB.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
         LF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
+        LF.setDir(-1);
+        RF.setDir(-1);
 
 
-        gunMotorP.reset();
+        RB.reset();//115 1.07
+        RF.reset();//124 1
+        LB.reset();//101 1.23
+        LF.reset();//118 1.05
 
-        servoMotor.reset();
-
-        RB.reset();
-        RF.reset();
-        LB.reset();
-        LF.reset();
-
-
-
-        gunServo.setPosition(0.5);
-
-        transferServo.setPosition(0);
     }
 
     private DcMototPlus createDcMotorPlus(String name){

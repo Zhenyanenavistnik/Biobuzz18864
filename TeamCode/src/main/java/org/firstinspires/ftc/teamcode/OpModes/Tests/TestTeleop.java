@@ -21,11 +21,12 @@ public class TestTeleop extends BaseOpMode {
 
     @Override
     protected void loopRun() {
+        /*
         if(gamepad1.xWasPressed()){
             RobotInfo.getInstance().runningActions.add(shotAction);
         }
 
-        RobotInfo.getInstance().vel = new Pose(gamepad1.right_stick_y,gamepad1.left_stick_x,gamepad1.left_stick_y);
+        RobotInfo.getInstance().vel = new Pose(gamepad1.right_stick_x,-gamepad1.left_stick_y,gamepad1.left_stick_x);
 
         if(gamepad1.aWasPressed()){
             RobotInfo.getInstance().transferModule.transferOn();
@@ -45,6 +46,10 @@ public class TestTeleop extends BaseOpMode {
         telemetry.addData("serv",RobotInfo.getInstance().gunModule.serv);
         telemetry.addData("servoAngle",RobotInfo.getInstance().gunModule.angle);
         telemetry.update();
+
+         */
+
+        RobotInfo.getInstance().vel = new Pose(gamepad1.right_stick_x,-gamepad1.left_stick_y,gamepad1.left_stick_x);
 
     }
 }

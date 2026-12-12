@@ -9,6 +9,8 @@ import org.firstinspires.ftc.robotcore.external.navigation.CurrentUnit;
 public class DcMototPlus {
 
     private int dir = 1;
+
+    private double kof;
     private final DcMotorEx dcMotorEx;
 
     public DcMototPlus(DcMotorEx dcMotorEx) {
@@ -20,11 +22,15 @@ public class DcMototPlus {
     }
 
     public void setPower(double power) {
-        dcMotorEx.setPower(dir*power);
+        dcMotorEx.setPower(kof*dir*power);
     }
 
     public void setDir(int dir) {
         this.dir = dir;
+    }
+
+    public void setKof(double kof) {
+        this.kof = kof;
     }
 
     public void setDirection(DcMotorSimple.Direction direction) {

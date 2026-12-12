@@ -14,7 +14,7 @@ public class TestGun extends BaseOpMode {
 
     @Override
     protected void initRun() {
-        gunMotor = DevicePool.getInstance().gunMotorP;
+        gunMotor = DevicePool.getInstance().transferMotor;
     }
 
     @Override
