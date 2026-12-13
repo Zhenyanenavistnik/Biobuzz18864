@@ -22,9 +22,13 @@ public class StartConfig {
     public static GunConfig gunConfig = new GunConfig();
 
     public static class DriveTrainConfig {
-        public double radPerSek = 1;
-
-        public double turnKp = 0.5;
+        public double radPerSek = 7;
+        public double turnKp = -2.4; // Оставьте ваш знак, если он правильный для вашей кинематики
+        public double turnKd = -0.2; // Знак должен совпадать со знаком turnKp! Подберите в Dashboard (от 0.02 до 0.1)
+        public double minTurnPower = 0.01;
+        public double maxLead = 0.5;  // ~23 градуса вместо 2.5 рад
+        public double forwardSlew = 5; // 1.5 слишком медленно (почти 0.7с разгона), 3.0 будет намного отзывчивее
+        public double horizontalSlew = 5;
     }
     public static DriveTrainConfig driveTrainConfig = new DriveTrainConfig();
 }

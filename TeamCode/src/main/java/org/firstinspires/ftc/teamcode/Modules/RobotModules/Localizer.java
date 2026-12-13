@@ -18,5 +18,6 @@ public class Localizer implements Module {
     public void update() {
         odo.update();
         RobotInfo.getInstance().robotPos = odo.getPose();
+        RobotInfo.getInstance().robotVel = odo.getVel();
     }
 }

@@ -2,7 +2,9 @@ package org.firstinspires.ftc.teamcode.Service;
 
 import org.firstinspires.ftc.teamcode.Hardware.DevicePool;
 import org.firstinspires.ftc.teamcode.Modules.Module;
+import org.firstinspires.ftc.teamcode.Modules.RobotModules.DriveTrainModule;
 import org.firstinspires.ftc.teamcode.Modules.RobotModules.GunModule;
+import org.firstinspires.ftc.teamcode.Modules.RobotModules.Localizer;
 import org.firstinspires.ftc.teamcode.Modules.RobotModules.TransferModule;
 import org.firstinspires.ftc.teamcode.Utils.ActionUtil.ActionPlus;
 import org.firstinspires.ftc.teamcode.Utils.Vectors.Pose;
@@ -23,14 +25,16 @@ public class RobotInfo {
     //               MODULES             //
 
     public GunModule gunModule;
-    public Module driveTrainModule;
+    public DriveTrainModule driveTrainModule;
     public TransferModule transferModule;
-    public Module localizerModule;
+    public Localizer localizerModule;
 
 
     //                POSES               //
 
     public Pose robotPos = new Pose(0,0,0);
+
+    public Pose robotVel = new Pose(0,0,0);
     public Pose targetPos = new Pose(0,0,0);
     public Vector2d goalPose = new Vector2d(2,2);
     public Pose startPose = new Pose(0,0,0);

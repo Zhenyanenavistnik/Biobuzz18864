@@ -99,6 +99,10 @@ public class DevicePool {
         LF.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
 
 
+        RF.setDir(-1);
+        LF.setDir(-1);
+
+
 
         gunMotorP.reset();
 

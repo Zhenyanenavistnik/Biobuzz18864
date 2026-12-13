@@ -20,7 +20,7 @@ public class TestTeleop extends BaseOpMode {
     }
     @Override
     protected void firstRun(){
-
+        RobotInfo.getInstance().targetPos.h = RobotInfo.getInstance().robotPos.h;
     }
 
     @Override
@@ -30,7 +30,7 @@ public class TestTeleop extends BaseOpMode {
         }
 
 
-        RobotInfo.getInstance().vel = new Pose(gamepad1.right_stick_y,gamepad1.left_stick_y,gamepad1.left_stick_x);
+        RobotInfo.getInstance().vel = new Pose(-gamepad1.right_stick_x,-gamepad1.left_stick_y,gamepad1.left_stick_x);
 
         if(gamepad1.aWasPressed()){
             RobotInfo.getInstance().transferModule.transferOn();
@@ -55,11 +55,20 @@ public class TestTeleop extends BaseOpMode {
         telemetry.addData("x",RobotInfo.getInstance().robotPos.vector.x);
         telemetry.addData("x",RobotInfo.getInstance().robotPos.vector.y);
         telemetry.addData("x",RobotInfo.getInstance().robotPos.h);
-        telemetry.addData("angle",RobotInfo.getInstance().gunModule.servoAngle);
+        //telemetry.addData("angle",RobotInfo.getInstance().gunModule.servoAngle);
         telemetry.addData("pow",RobotInfo.getInstance().gunModule.pow);
         telemetry.addData("power",RobotInfo.getInstance().gunModule.power);
         telemetry.addData("serv",RobotInfo.getInstance().gunModule.serv);
         telemetry.addData("servoAngle",RobotInfo.getInstance().gunModule.angle);
+
+        telemetry.addData("f",RobotInfo.getInstance().driveTrainModule.f);
+        telemetry.addData("h",RobotInfo.getInstance().driveTrainModule.h);
+        telemetry.addData("t",RobotInfo.getInstance().driveTrainModule.t);
+
+        telemetry.addData("rf",RobotInfo.getInstance().driveTrainModule.rf);
+        telemetry.addData("rb",RobotInfo.getInstance().driveTrainModule.rb);
+        telemetry.addData("lb",RobotInfo.getInstance().driveTrainModule.lb);
+        telemetry.addData("lf",RobotInfo.getInstance().driveTrainModule.lf);
         telemetry.update();
 
     }

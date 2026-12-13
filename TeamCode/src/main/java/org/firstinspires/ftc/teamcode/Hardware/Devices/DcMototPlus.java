@@ -10,7 +10,7 @@ public class DcMototPlus {
 
     private int dir = 1;
 
-    private double kof;
+    private double kof = 1 ;
     private final DcMotorEx dcMotorEx;
 
     public DcMototPlus(DcMotorEx dcMotorEx) {

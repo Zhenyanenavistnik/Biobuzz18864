@@ -10,9 +10,9 @@ public class Service {
     private ModulesFactory factory;
 
     public void factoryInit(){
+        RobotInfo.resetRobotInfo();
         factory = new ModulesFactory();
         factory.init();
-        RobotInfo.resetRobotInfo();
     }
 
     public void modulesInit(){
