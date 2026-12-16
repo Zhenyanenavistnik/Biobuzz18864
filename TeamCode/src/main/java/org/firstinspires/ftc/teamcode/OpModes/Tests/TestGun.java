@@ -14,13 +14,13 @@ public class TestGun extends BaseOpMode {
 
     @Override
     protected void initRun() {
-        gunMotor = DevicePool.getInstance().RB;
+        gunMotor = DevicePool.getInstance().gunMotorP;
     }
 
     @Override
     protected void loopRun() {
         if(gamepad1.aWasPressed()){
-            gunMotor.setPower(1);
+            gunMotor.setPower(-1);
 
         }
         if(gamepad1.bWasPressed()){

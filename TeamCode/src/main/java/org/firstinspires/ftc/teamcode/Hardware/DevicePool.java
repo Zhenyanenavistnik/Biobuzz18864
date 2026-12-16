@@ -28,6 +28,8 @@ public class DevicePool {
 
     public DcMototPlus gunMotorP;
 
+    public DcMototPlus gunGunMotorP2;
+
     public DcMototPlus transferMotor;
 
     public DcMototPlus catcherMotor;
@@ -56,6 +58,8 @@ public class DevicePool {
 
         gunMotorP = createDcMotorPlus("gunMotorP");
 
+        gunGunMotorP2 = createDcMotorPlus("ServoEncoder");
+
         transferMotor = createDcMotorPlus("transferMotor");
 
         catcherMotor = createDcMotorPlus("catcherMotor");
@@ -82,6 +86,8 @@ public class DevicePool {
         shpatel.scaleRange(0.1094,0.755);
 
         gunMotorP.setDir(1);
+
+        gunGunMotorP2.setDir(-1);
 
         servoMotor.setDir(-1);
 

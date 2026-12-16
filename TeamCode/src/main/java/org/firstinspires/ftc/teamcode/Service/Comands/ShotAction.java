@@ -16,7 +16,7 @@ public class ShotAction extends ActionPlus {
         if(timer.seconds()>=3.5){
             RobotInfo.getInstance().transferModule.transferOn();
         }
-        if(timer.seconds()>=6){
+        if(timer.seconds()>=9){
             RobotInfo.getInstance().transferModule.transferOff();
             RobotInfo.getInstance().transferModule.servoLock();
             RobotInfo.getInstance().gunModule.gunOff();

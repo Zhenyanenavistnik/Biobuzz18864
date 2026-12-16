@@ -1,5 +1,7 @@
 package org.firstinspires.ftc.teamcode.OpModes.Tests;
 
+import com.acmerobotics.dashboard.FtcDashboard;
+import com.acmerobotics.dashboard.telemetry.MultipleTelemetry;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
 import org.firstinspires.ftc.teamcode.Hardware.DevicePool;
@@ -16,7 +18,10 @@ public class TestTeleop extends BaseOpMode {
     ShotAction shotAction = new ShotAction();
     @Override
     protected void initRun() {
-
+        telemetry = new MultipleTelemetry(
+                telemetry,
+                FtcDashboard.getInstance().getTelemetry()
+        );
     }
     @Override
     protected void firstRun(){
@@ -48,6 +53,7 @@ public class TestTeleop extends BaseOpMode {
             RobotInfo.getInstance().transferModule.transferOff();
             RobotInfo.getInstance().transferModule.catcherOff();
         }
+        /*
         telemetry.addData("gmH",RobotInfo.getInstance().vel.h);
         telemetry.addData("gmX",RobotInfo.getInstance().vel.vector.x);
         telemetry.addData("gmY",RobotInfo.getInstance().vel.vector.y);
@@ -69,6 +75,14 @@ public class TestTeleop extends BaseOpMode {
         telemetry.addData("rb",RobotInfo.getInstance().driveTrainModule.rb);
         telemetry.addData("lb",RobotInfo.getInstance().driveTrainModule.lb);
         telemetry.addData("lf",RobotInfo.getInstance().driveTrainModule.lf);
+
+         */
+
+        telemetry.addData("targetVel",3500);
+        telemetry.addData("CurVel",RobotInfo.getInstance().gunModule.vels);
+
+        telemetry.addData("CurVel",RobotInfo.getInstance().gunModule.power);
+
         telemetry.update();
 
     }

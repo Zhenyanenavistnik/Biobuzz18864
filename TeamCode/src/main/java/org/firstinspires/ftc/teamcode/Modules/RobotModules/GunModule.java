@@ -26,6 +26,8 @@ public class GunModule implements Module {
 
     DcMototPlus gunMotor;
 
+    DcMototPlus gunMotor2;
+
     Pid pid;
 
 
@@ -43,6 +45,8 @@ public class GunModule implements Module {
     private double v2;
 
     public  double pow = 0;
+
+    public double vels;
 
     public double angle;
     public double servoAngle = 0;
@@ -72,9 +76,11 @@ public class GunModule implements Module {
         servoMotor =  DevicePool.getInstance().servoMotor;
         gunServo = DevicePool.getInstance().gunServo;
         gunMotor = DevicePool.getInstance().gunMotorP;
+        gunMotor2 = DevicePool.getInstance().gunGunMotorP2;
+
+
 
         pid = new Pid(gunConfig.gunPid);
-        gunMotor =DevicePool.getInstance().gunMotorP;
 
         for (int i = 0; i < 5; i++) {
             posHist[i] = gunMotor.getPosition();
@@ -147,6 +153,8 @@ public class GunModule implements Module {
             vel = ((pos - oldPos) / tick) / dTimeWindow * 60.0;
         }
 
+        vels = vel;
+
         pid.setTarget(3500);
         pid.setPos(vel);
         pid.update();
@@ -158,7 +166,8 @@ public class GunModule implements Module {
     public void deviceSetUpdate(){
         servoMotor.update();
         gunServo.setPosition(servoAngle);
-         gunMotor.setPower(pow);
+        gunMotor.setPower(pow);
+        gunMotor2.setPower(pow);
     }
     public void gunOn(){
         pow = power;

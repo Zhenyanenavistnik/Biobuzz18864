@@ -21,7 +21,7 @@ public class ModulesFactory {
 
     public Module[] create(){
         return new Module[]{
-                 new Localizer(),new GunModule(),new DriveTrainModule(),new TransferModule(),new ActionModule()
+                   new Localizer(),new GunModule(),new DriveTrainModule(),new TransferModule(),new ActionModule()
         };
     }
 }//new Localizer(),new GunModule(),new DriveTrainModule(),new TransferModule(),new ActionModule()
