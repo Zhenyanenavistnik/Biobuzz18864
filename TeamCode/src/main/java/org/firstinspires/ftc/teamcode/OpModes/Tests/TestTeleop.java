@@ -76,12 +76,21 @@ public class TestTeleop extends BaseOpMode {
         telemetry.addData("lb",RobotInfo.getInstance().driveTrainModule.lb);
         telemetry.addData("lf",RobotInfo.getInstance().driveTrainModule.lf);
 
-         */
-
         telemetry.addData("targetVel",3500);
         telemetry.addData("CurVel",RobotInfo.getInstance().gunModule.vels);
 
-        telemetry.addData("CurVel",RobotInfo.getInstance().gunModule.power);
+        telemetry.addData("CrrPower",RobotInfo.getInstance().gunModule.power);
+
+        telemetry.addData("gunAngle",RobotInfo.getInstance().gunModule.angle);
+
+         */
+
+        telemetry.addData("x",RobotInfo.getInstance().robotPos.vector.x);
+        telemetry.addData("y",RobotInfo.getInstance().robotPos.vector.y);
+        telemetry.addData("h",RobotInfo.getInstance().robotPos.h);
+
+        telemetry.addData("gunAngle",RobotInfo.getInstance().gunModule.angle);
+
 
         telemetry.update();
 

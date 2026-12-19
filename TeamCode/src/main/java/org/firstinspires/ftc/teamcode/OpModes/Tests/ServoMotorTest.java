@@ -23,6 +23,7 @@ public class ServoMotorTest extends BaseOpMode {
 
         telemetry.addData("pid",servoMotor.pidU);
         telemetry.addData("pos",servoMotor.getPos());
+        telemetry.addData("RawPos",servoMotor.getRawPos());
         telemetry.addData("targetPos",Math.toDegrees(servoMotor.targetPos));
         telemetry.addData("power",servoMotor.poweeeer);
         telemetry.addData("turn",turn);

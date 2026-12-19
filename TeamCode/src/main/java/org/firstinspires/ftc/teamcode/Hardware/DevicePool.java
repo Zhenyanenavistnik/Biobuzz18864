@@ -111,6 +111,7 @@ public class DevicePool {
 
 
         gunMotorP.reset();
+        gunGunMotorP2.reset();
 
         servoMotor.reset();
 

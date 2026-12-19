@@ -40,6 +40,10 @@ public class ServoMotor {
     public double getPos(){
         return Math.toDegrees(pos);
     }
+
+    public double getRawPos(){
+        return dcMotorEx.getCurrentPosition();
+    }
     public void reset() {
         dcMotorEx.setMode(DcMotorEx.RunMode.STOP_AND_RESET_ENCODER);
         dcMotorEx.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);

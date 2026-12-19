@@ -36,8 +36,8 @@ public class RobotInfo {
 
     public Pose robotVel = new Pose(0,0,0);
     public Pose targetPos = new Pose(0,0,0);
-    public Vector2d goalPose = new Vector2d(2,2);
-    public Pose startPose = new Pose(0,0,0);
+    public Vector2d goalPose = new Vector2d(-0.3241,-0.416);
+    public Pose startPose = new Pose(Math.toRadians(90),-0.7874,-1.619);//0.7874  1.619
     public Double gunAngle = Double.valueOf(0);
     public Pose vel = new Pose(0,0,0);
 

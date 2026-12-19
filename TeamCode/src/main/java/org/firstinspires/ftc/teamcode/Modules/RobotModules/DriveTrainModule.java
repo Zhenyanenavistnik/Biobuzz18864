@@ -43,6 +43,9 @@ public class DriveTrainModule implements Module {
 
         lastTime = System.nanoTime();
 
+        RobotInfo.getInstance().targetPos.h = RobotInfo.getInstance().startPose.h;
+        RobotInfo.getInstance().robotPos.h = RobotInfo.getInstance().startPose.h;
+
         forwardSlew = new SlewRateLimiter(driveTrainConfig.forwardSlew);
         horizintalSlew = new SlewRateLimiter(driveTrainConfig.horizontalSlew);
 

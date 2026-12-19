@@ -41,6 +41,8 @@ public class GunModule implements Module {
     private Double turn;
     private double gunTurn;
 
+    private boolean gunEnabled = false;
+
     private double v1;
     private double v2;
 
@@ -54,15 +56,16 @@ public class GunModule implements Module {
     public double serv;
 
     public   double power = 0;
-
-    private long lastNanos;
-    private double lastPoses;
-
     double tick = 28;
 
-    private final double[] posHist = new double[5];
-    private final long[] timeHist = new long[5];
-    private int histIdx = 0;
+    private static final double VEL_WINDOW_S = 0.04;
+    private static final double EMA_ALPHA = 0.8;
+    private static final double MAX_POW_DELTA = 0.2;
+    private static final double TARGET_RPM = 3500;
+
+    private double lastPosVel;
+    private long lastTimeVel;
+    private double velRaw = 0;
 
     @Override
     public void init() {
@@ -82,10 +85,10 @@ public class GunModule implements Module {
 
         pid = new Pid(gunConfig.gunPid);
 
-        for (int i = 0; i < 5; i++) {
-            posHist[i] = gunMotor.getPosition();
-            timeHist[i] = System.nanoTime();
-        }
+        pid.isDAccessible = true;
+        pid.setTargetD(0);
+        lastPosVel = gunMotor.getPosition();
+        lastTimeVel = System.nanoTime();
     }
 
     @Override
@@ -97,12 +100,12 @@ public class GunModule implements Module {
             lastPos = new Vector2d(curPos.vector);
 
             turn = Math.atan2(goalPos.y-curPos.vector.y,goalPos.x-curPos.vector.x);
-            /*
+
             if(turn<0){
                 turn += 2*Math.PI;
             }
 
-             */
+
 
             Vector2d lV = new Vector2d(curPos.vector);
             lV.minus(goalPos);
@@ -116,51 +119,47 @@ public class GunModule implements Module {
 
     }
     @Override
-    public void lateUpdate(){
+    public void lateUpdate() {
+        v2 = v1 / (2 * Math.PI * gunConfig.radFlyWheal);
 
-            v2 = v1/(2*Math.PI* gunConfig.radFlyWheal);// об/с
+        double a = Utils.cut(gunConfig.angelMin, gunConfig.angelMax, angle);
+        servoAngle = (a - gunConfig.angelMin) / (gunConfig.angelMax - gunConfig.angelMin);
 
-        double a = Utils.cut(gunConfig.angelMin,gunConfig.angelMax,angle);
-
-            servoAngle = (a- gunConfig.angelMin)/ (gunConfig.angelMax- gunConfig.angelMin);
-
-            double error = turn - curPos.h;
-            gunTurn = Math.atan2((Math.sin(error)),Math.cos(error));
-
-            servoMotor.setPos(-gunTurn);
-            serv = servoMotor.getPos();
+        double error = turn - curPos.h;
+        gunTurn = Math.atan2(Math.sin(error), Math.cos(error));
+        servoMotor.setPos(-gunTurn);
+        serv = servoMotor.getPos();
 
         long now = System.nanoTime();
-        double dTime = (now - lastNanos) / 1_000_000_000.0;
-        lastNanos = now;
-
         double pos = gunMotor.getPosition();
-        double deltaTicks = pos - lastPoses;
-        lastPoses = pos;
-
-        //double vel = (deltaTicks / tick) / dTime * 60.0;
-
-        double oldPos = posHist[histIdx];
-        long oldTime = timeHist[histIdx];
-
-        posHist[histIdx] = pos;
-        timeHist[histIdx] = now;
-        histIdx = (histIdx + 1) % 5;
-
-        double vel = 0;
-        double dTimeWindow = (now - oldTime) / 1_000_000_000.0;
-        if (dTimeWindow > 1e-6) {
-            vel = ((pos - oldPos) / tick) / dTimeWindow * 60.0;
+        double dtWin = (now - lastTimeVel) / 1_000_000_000.0;
+        if (dtWin >= VEL_WINDOW_S) {
+            double raw = ((pos - lastPosVel) / tick) / dtWin * 60.0;
+            velRaw = EMA_ALPHA * velRaw + (1.0 - EMA_ALPHA) * raw;
+            lastPosVel = pos;
+            lastTimeVel = now;
         }
+        vels = velRaw;
 
-        vels = vel;
-
-        pid.setTarget(3500);
-        pid.setPos(vel);
+        pid.setTarget(TARGET_RPM);
+        pid.setPos(vels);
+        pid.setPosD(vels);
         pid.update();
 
         power = -pid.getU();
 
+        if (gunEnabled) {
+            double delta = clamp(power - pow, -MAX_POW_DELTA, MAX_POW_DELTA);
+            pow = clamp(pow + delta, -1.0, 1.0);
+        } else {
+
+            double delta = clamp(0.0 - pow, -MAX_POW_DELTA, MAX_POW_DELTA);
+            pow = clamp(pow + delta, -1.0, 1.0);
+        }
+    }
+
+    private static double clamp(double v, double lo, double hi) {
+        return v < lo ? lo : (v > hi ? hi : v);
     }
     @Override
     public void deviceSetUpdate(){
@@ -169,16 +168,8 @@ public class GunModule implements Module {
         gunMotor.setPower(pow);
         gunMotor2.setPower(pow);
     }
-    public void gunOn(){
-        pow = power;
-    }
-    public void gunOff(){
-        pow = 0;
-    }
-
-    private void gunPid(){
-
-    }
+    public void gunOn()  { gunEnabled = true; }
+    public void gunOff() { gunEnabled = false; pow = 0; }
 }
 
 /*
